@@ -1,0 +1,67 @@
+
+Create Database IMDBDB;
+USE IMDBDB;
+-- Movies table 
+CREATE TABLE Movies(
+movie_id INT Auto_Increment PRIMARY KEY,
+title VARCHAR(500) NOT NULL,
+release_year INT,
+synopsis VARCHAR(500)
+);
+
+-- Media table (images/videos linked to movies)
+CREATE TABLE Media(
+media_id INT Auto_Increment PRIMARY KEY,
+movie_id INT,
+media_type ENUM('image' , 'video') NOT NULL,
+media_url VARCHAR(500) NOT NULL,
+FOREIGN KEY (movie_id) REFERENCES Movies(movie_id)
+);
+
+-- Genres table
+CREATE TABLE genres (
+    genre_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) UNIQUE NOT NULL
+    );
+    
+-- Movie-Genre mapping table
+CREATE TABLE movie_genres (
+    movie_id INT,
+    genre_id INT,
+    PRIMARY KEY (movie_id, genre_id),
+    FOREIGN KEY (movie_id) REFERENCES movies(movie_id),
+    FOREIGN KEY (genre_id) REFERENCES genres(genre_id)
+);
+
+INSERT INTO Movies (title, release_year, synopsis)
+VALUES 
+('The conjuring ', 2025, 'American supernatural horror film directed by James Wan.'),
+('Fast and furious 10', 2023, 'American action film directed by Louis Leterrier .');
+
+
+-- Insert media
+INSERT INTO media (movie_id, media_type, media_url)
+VALUES 
+(1, 'image', 'https://www.google.com/url?sa=i&url=https%3A%2F%2Fencrypted-tbn1.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcR8HacndKbxLjzbyw0Q9_CrYk-pzd4DjZknBV-bGOHukPcpcUie&psig=AOvVaw1WOI0X9TcnPl341krtpdtv&ust=1757328784345000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCPif_oC-xo8DFQAAAAAdAAAAABAE'),
+(1, 'video', 'https://youtu.be/bMgfsdYoEEo'),
+(2, 'image', 'https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.imdb.com%2Ftitle%2Ftt5433140%2F&psig=AOvVaw0B7ajtJlVcUYMQxFZ1aZIj&ust=1757328896089000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCMCa07a-xo8DFQAAAAAdAAAAABAE'),
+(2, 'video', 'https://youtu.be/32RAq6JzY-w');
+
+
+-- Insert genres
+INSERT INTO genres (name)
+VALUES ('Horror'), ('Action');
+
+-- Link movies to genres
+INSERT INTO movie_genres (movie_id, genre_id)
+VALUES 
+(1, 1), -- The conjuring -> Horror
+(2, 2), -- Fast and furious 10 -> Action;
+
+select * from movies
+select * from media 
+select * from genres
+
+
+
+
